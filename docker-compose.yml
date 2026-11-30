@@ -1,0 +1,19 @@
+# AI Mitr — one command to start:
+#
+#     docker compose up --build
+#
+# Then open http://localhost:3000
+#
+# The image builds BOTH halves of the product: the web app served at /, and the
+# Chrome extension offered at /ai-mitr-extension.zip, so trying the
+# real-website lessons needs no Node toolchain.
+#
+# Note: there is deliberately no `environment:` or `env_file:` block and no
+# database service. AI Mitr needs no API keys and no .env file to run.
+services:
+  ai-mitr:
+    build: .
+    container_name: ai-mitr
+    ports:
+      - '3000:3000'
+    restart: unless-stopped

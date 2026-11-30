@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+/*
+ * AI Mitr design system.
+ *
+ * The visual language follows the one recovered from HeyClicky's own shipped
+ * drawing engine (see AI_MITR_BUILD_PLAN.md §6.5): dark compact chrome, a
+ * single glowing "ink" that carries every piece of guidance, hand-drawn marks
+ * in a handwriting face, cream "paper" cards for explanations, pill labels and
+ * numbered step badges.
+ *
+ * The exact values below are the ones that application documents for itself:
+ * ink #3380FF, shadow #1C1E24, dark #15171C, pill words #FEFEFE, and the paper
+ * palette (butter / mint / peach / lilac / sky / cream / news). The pen is a
+ * 3.5pt round-ended line with a soft glow at 65% opacity and 12pt blur.
+ *
+ * Barlow and Patrick Hand are both SIL Open Font License faces, loaded from
+ * Google Fonts. No font files are copied from anywhere.
+ */
+@theme {
+  /* One ink carries all guidance. */
+  --color-ink: #3380ff;
+  --color-ink-deep: #1b63d8;
+  --color-ink-soft: #e4edff;
+  --color-ink-dim: rgba(51, 128, 255, 0.16);
+
+  /* Dark chrome. */
+  --color-base: #0e1014;
+  --color-shell: #15171c;
+  --color-panel: #1c1e24;
+  --color-panel-2: #24272f;
+  --color-edge: rgba(255, 255, 255, 0.09);
+  --color-edge-2: rgba(255, 255, 255, 0.16);
+  --color-chalk: #f2f4f8;
+  --color-dim: #9aa3b2;
+
+  /* The workspace is light: it represents "the screen" being taught. */
+  --color-screen: #ffffff;
+  --color-screen-2: #f4f6fa;
+  --color-screen-edge: #e3e7ef;
+  --color-screen-ink: #15171c;
+  --color-screen-dim: #5b6472;
+
+  /* Paper, for explanation cards only — never to name a thing on screen. */
+  --color-butter: #ffe27a;
+  --color-mint: #bfefcf;
+  --color-peach: #ffd0bc;
+  --color-lilac: #d9d1fb;
+  --color-sky: #cfe6ff;
+  --color-cream: #faf5ea;
+  --color-news: #f3eee4;
+
+  --color-good: #34d399;
+  --color-good-deep: #15803d;
+  --color-warn: #fbbf24;
+  --color-warn-deep: #92400e;
+
+  --font-sans: 'Barlow', system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', 'Noto Sans Devanagari', cursive;
+}
+
+:root {
+  --mitr-ink: #3380ff;
+  --mitr-glow: rgba(51, 128, 255, 0.45);
+  color-scheme: dark;
+}
+
+html {
+  /* 18px base: Devanagari conjuncts and matras are unreadable below this. */
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: #0e1014;
+  color: #f2f4f8;
+  font-family: 'Barlow', system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* A faint ink bloom behind the workspace, like the app's own glow. */
+  background-image:
+    radial-gradient(1100px 520px at 50% -10%, rgba(51, 128, 255, 0.16), transparent 70%),
+    radial-gradient(760px 420px at 12% 108%, rgba(51, 128, 255, 0.07), transparent 70%);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--mitr-ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.hand {
+  font-family: 'Patrick Hand', 'Comic Sans MS', 'Noto Sans Devanagari', cursive;
+}
+
+/* The pen's glow, as a reusable drop shadow. */
+.ink-glow {
+  filter: drop-shadow(0 0 10px var(--mitr-glow));
+}
+
+.panel-raise {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 18px 40px -18px rgba(0, 0, 0, 0.75);
+}
+
+/* Paper cards get a slight lift and a torn, hand-placed tilt. */
+.paper-raise {
+  box-shadow:
+    0 10px 24px -12px rgba(0, 0, 0, 0.6),
+    0 2px 0 0 rgba(0, 0, 0, 0.08);
+}
+
+/* ---------------------------------------------------------------- animations */
+
+@keyframes mitr-listen {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 var(--mitr-glow),
+      0 0 18px 2px var(--mitr-glow);
+  }
+  50% {
+    box-shadow:
+      0 0 0 0.85rem rgba(51, 128, 255, 0),
+      0 0 26px 6px var(--mitr-glow);
+  }
+}
+
+@keyframes mitr-speak {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes mitr-ring-pulse {
+  0%,
+  100% {
+    stroke-opacity: 1;
+    stroke-width: 3.5;
+  }
+  50% {
+    stroke-opacity: 0.5;
+    stroke-width: 5;
+  }
+}
+
+@keyframes mitr-dots {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mitr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mitr-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-3deg);
+  }
+  60% {
+    transform: scale(1.04) rotate(0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes mitr-level {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.mitr-listening {
+  animation: mitr-listen 1.5s ease-in-out infinite;
+}
+.mitr-wave {
+  animation: mitr-speak 1.7s ease-out infinite;
+}
+.mitr-ring {
+  animation: mitr-ring-pulse 1.7s ease-in-out infinite;
+}
+.mitr-dot {
+  animation: mitr-dots 1.15s ease-in-out infinite;
+}
+.mitr-rise {
+  animation: mitr-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.mitr-pop {
+  animation: mitr-pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.mitr-level {
+  animation: mitr-level 0.7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Reduced motion: every pulse becomes a static state. */
+@media (prefers-reduced-motion: reduce) {
+  .mitr-listening,
+  .mitr-wave,
+  .mitr-ring,
+  .mitr-dot,
+  .mitr-rise,
+  .mitr-pop,
+  .mitr-level {
+    animation: none !important;
+  }
+  .mitr-wave {
+    opacity: 0.22;
+  }
+  .mitr-level {
+    transform: scaleY(0.7);
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin scrollbars so panels stay compact. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}

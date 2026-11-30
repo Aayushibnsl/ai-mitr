@@ -1,0 +1,17 @@
+node_modules
+dist
+extension-dist
+test-dist
+public/excalidraw-assets
+coverage
+.git
+.github
+.vscode
+.idea
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+AI_MITR_BUILD_PLAN.md

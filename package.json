@@ -1,0 +1,44 @@
+{
+  "name": "ai-mitr",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI Mitr — a voice-first digital learning companion for India. Teaches digital skills in Hindi by voice.",
+  "scripts": {
+    "dev": "npm run assets && vite",
+    "build": "npm run assets && tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:extension": "vite build --config vite.content.config.ts && vite build --config vite.background.config.ts && vite build --config vite.panel.config.ts && node scripts/build-extension.mjs",
+    "test:live": "npm run build:engine && npm run build:extension && node scripts/e2e-live.mjs",
+    "test:extension": "npm run build:extension && node scripts/test-extension-loads.mjs",
+    "test:e2e": "npm run build:extension && node scripts/e2e-extension.mjs",
+    "build:engine": "vite build --config vite.engine.config.ts",
+    "verify": "npm test && npm run test:studio && npm run test:web && npm run test:live && npm run test:extension && npm run test:e2e",
+    "test:web": "node scripts/e2e-web.mjs",
+    "assets": "node scripts/copy-excalidraw-assets.mjs",
+    "test:studio": "node scripts/e2e-studio.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@excalidraw/excalidraw": "^0.18.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/chrome": "^0.0.287",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.49.1",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9",
+    "vitest": "^3.2.4"
+  }
+}
